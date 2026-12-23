@@ -53,18 +53,18 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.synchronization_job_provision_on_demands : (
-        can(regex("^(/[^/]+/[^/]+)+$", v.service_principal_id))
+        can(regex("^/?servicePrincipals/[^/]+/?$", v.service_principal_id))
       )
     ])
-    error_message = "must be a valid Azure resource ID"
+    error_message = "must be an ID of the form /servicePrincipals/{servicePrincipalId}"
   }
   validation {
     condition = alltrue([
       for k, v in var.synchronization_job_provision_on_demands : (
-        can(regex("^(/[^/]+/[^/]+)+$", v.synchronization_job_id))
+        can(regex("^/?servicePrincipals/[^/]+/synchronization/jobs/[^/]+/?$", v.synchronization_job_id))
       )
     ])
-    error_message = "must be a valid Azure resource ID"
+    error_message = "must be an ID of the form /servicePrincipals/{servicePrincipalId}/synchronization/jobs/{synchronizationJobId}"
   }
   validation {
     condition = alltrue([
